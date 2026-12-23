@@ -7,6 +7,8 @@ public struct WorkoutSession: Identifiable, Codable, Equatable, Sendable {
     public var exerciseRecords: [WorkoutExerciseRecord]
     public var health: WorkoutHealthData
     public var route: [WorkoutRoutePoint]
+    /// Independent snapshot of the routine at workout start, absent for free workouts.
+    public var routineExecution: RoutineExecution?
 
     public init(
         id: UUID = UUID(),
@@ -14,7 +16,8 @@ public struct WorkoutSession: Identifiable, Codable, Equatable, Sendable {
         timing: WorkoutTiming,
         exerciseRecords: [WorkoutExerciseRecord] = [],
         health: WorkoutHealthData = WorkoutHealthData(),
-        route: [WorkoutRoutePoint] = []
+        route: [WorkoutRoutePoint] = [],
+        routineExecution: RoutineExecution? = nil
     ) {
         self.id = id
         self.workout = workout
@@ -22,6 +25,7 @@ public struct WorkoutSession: Identifiable, Codable, Equatable, Sendable {
         self.exerciseRecords = exerciseRecords
         self.health = health
         self.route = route
+        self.routineExecution = routineExecution
     }
 }
 
