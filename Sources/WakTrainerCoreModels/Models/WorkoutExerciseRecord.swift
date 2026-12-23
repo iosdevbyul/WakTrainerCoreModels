@@ -66,6 +66,8 @@ public struct StrengthSetRecord: Identifiable, Codable, Equatable, Sendable {
     public var restDuration: TimeInterval?
     public var isWarmup: Bool
     public var isCompleted: Bool
+    /// Optional, self-reported set intensity. Legacy records have no effort value.
+    public var effort: StrengthSetEffort?
 
     public init(
         id: UUID = UUID(),
@@ -76,7 +78,8 @@ public struct StrengthSetRecord: Identifiable, Codable, Equatable, Sendable {
         endDate: Date? = nil,
         restDuration: TimeInterval? = nil,
         isWarmup: Bool = false,
-        isCompleted: Bool = false
+        isCompleted: Bool = false,
+        effort: StrengthSetEffort? = nil
     ) {
         self.id = id
         self.setNumber = setNumber
@@ -87,6 +90,7 @@ public struct StrengthSetRecord: Identifiable, Codable, Equatable, Sendable {
         self.restDuration = restDuration
         self.isWarmup = isWarmup
         self.isCompleted = isCompleted
+        self.effort = effort
     }
 
     public var volumeKilograms: Double? {
